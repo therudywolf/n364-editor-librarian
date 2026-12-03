@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+dist/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Test artifacts
+coverage/
+
+# Local, machine-specific dev helpers and any secrets (never commit)
+*.local
+*.local.syx
+.env*
+.sshaskpass*
+_*.ps1
+
+# Korg factory data and hardware captures are NOT redistributed (copyright).
+# Put them under test/fixtures/ locally to run the integration tests + smoke.
+test/fixtures/
+# Third-party pcg.h (Peter Lazarus): read it locally, do not commit it.
+pcg.h
+docs/research/pcg_h/
+
+# Secrets (baseline leak protection)
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.kdbx

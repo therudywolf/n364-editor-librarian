@@ -1,0 +1,2231 @@
+:root {
+  --bg: #15171b;
+  --panel: #20242b;
+  --panel-2: #282d36;
+  --panel-3: #303743;
+  --line: #3d4654;
+  --line-soft: #303742;
+  --text: #edf0f5;
+  --muted: #9ea7b5;
+  --faint: #717b89;
+  --accent: #54c7b8;
+  --accent-2: #77a8ff;
+  --amber: #e4b65d;
+  --danger: #ef6f78;
+  --ok: #60d394;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font:
+    13px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button,
+select,
+input[type='text'],
+input[type='search'],
+input[type='number'],
+.namefield,
+.search {
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  min-height: 30px;
+}
+
+button {
+  padding: 6px 11px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled),
+select:hover:not(:disabled),
+input:hover:not(:disabled) {
+  border-color: #657184;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+select,
+input {
+  padding: 5px 8px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 980px;
+}
+
+.devicebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #262b34, #20242b);
+  border-bottom: 1px solid var(--line);
+}
+
+.devicebar label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+}
+
+.devicebar select {
+  min-width: 160px;
+}
+
+.devicebar .spacer {
+  flex: 1;
+}
+
+.traffic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 94px;
+  color: var(--muted);
+}
+
+.led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--faint);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.led.on {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(84, 199, 184, 0.55);
+}
+
+.primary {
+  background: var(--accent);
+  border-color: #6bd8cb;
+  color: #071414;
+  font-weight: 700;
+}
+
+.primary:disabled {
+  background: var(--panel-3);
+  border-color: var(--line);
+  color: var(--faint);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 292px minmax(560px, 1fr) 330px;
+  flex: 1;
+  min-height: 0;
+}
+
+.library,
+.editor,
+.monitor {
+  min-height: 0;
+  overflow: auto;
+}
+
+.library {
+  padding: 16px 12px;
+  background: #1b1f26;
+  border-right: 1px solid var(--line);
+}
+
+.library-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.library-head h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0;
+}
+
+.library-head span {
+  color: var(--muted);
+}
+
+.search {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.tabs,
+.segmented {
+  display: flex;
+  gap: 6px;
+}
+
+.tabs {
+  margin-bottom: 10px;
+}
+
+.tabs button,
+.segmented button {
+  flex: 1;
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--line-soft);
+}
+
+.tabs button.active,
+.segmented button.active {
+  color: var(--text);
+  background: var(--panel-3);
+  border-color: var(--accent-2);
+}
+
+.tabs span {
+  color: var(--faint);
+}
+
+.library-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.library-actions button {
+  padding: 5px 6px;
+  font-size: 12px;
+}
+
+.patchlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.patchlist li {
+  display: grid;
+  grid-template-columns: 42px 1fr 10px;
+  gap: 8px;
+  align-items: center;
+  min-height: 31px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.patchlist li:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.patchlist li.sel {
+  background: #324259;
+}
+
+.patchlist li.empty {
+  display: block;
+  color: var(--muted);
+  cursor: default;
+}
+
+.num {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.pname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.editor {
+  padding: 22px 24px 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 220px), var(--bg);
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.empty-state h2 {
+  margin: 0 0 6px;
+  color: var(--text);
+}
+
+.editor-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.editor-title h2 {
+  margin: 2px 0 0;
+  font-size: 28px;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.editor-flags {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.pill.dirty {
+  color: #161006;
+  background: var(--amber);
+  border-color: #f2ce7c;
+}
+
+.pill.live {
+  color: #9fe9df;
+  border-color: rgba(84, 199, 184, 0.62);
+}
+
+.segmented {
+  margin-bottom: 18px;
+  max-width: 760px;
+}
+
+.synth-rack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.combi-rack {
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+}
+
+.visual-module {
+  position: relative;
+  min-height: 188px;
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid #404a59;
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)), #1f252e;
+  box-shadow: var(--shadow);
+}
+
+.visual-module::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--accent);
+  opacity: 0.86;
+}
+
+.visual-module.blue::before {
+  background: #77a8ff;
+}
+
+.visual-module.amber::before {
+  background: var(--amber);
+}
+
+.visual-module.purple::before {
+  background: #b99cff;
+}
+
+.visual-module.active {
+  border-color: rgba(84, 199, 184, 0.78);
+}
+
+.visual-module header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.curve-display,
+.env-display {
+  min-width: 0;
+}
+
+.curve-display svg,
+.env-display svg {
+  display: block;
+  width: 100%;
+  height: 96px;
+  border-radius: 7px;
+  background:
+    radial-gradient(circle at 50% 100%, rgba(84, 199, 184, 0.14), transparent 58%), #151a21;
+  border: 1px solid #313946;
+}
+
+.env-display.large svg {
+  height: 128px;
+}
+
+.curve-display span,
+.env-display span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grid {
+  fill: none;
+  stroke: rgba(145, 159, 181, 0.16);
+  stroke-width: 1;
+}
+
+.env-fill,
+.curve-fill {
+  fill: rgba(84, 199, 184, 0.13);
+}
+
+.env-line,
+.curve-line {
+  fill: none;
+  stroke: #7ee3d6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.env-display circle {
+  fill: #f0c66d;
+}
+
+.macro-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.macro-knob {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 62px;
+  height: 72px;
+  color: var(--muted);
+}
+
+.macro-knob::before {
+  content: '';
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.18), transparent 32%),
+    conic-gradient(from 220deg, var(--accent), #6b7690 0 265deg, #252b35 0);
+  border: 1px solid #4b5565;
+  box-shadow: inset 0 -8px 16px rgba(0, 0, 0, 0.28);
+}
+
+.macro-knob > span {
+  position: absolute;
+  top: 13px;
+  left: 30px;
+  width: 2px;
+  height: 20px;
+  transform-origin: 1px 20px;
+  background: #f3f7fb;
+  border-radius: 2px;
+}
+
+.macro-knob strong,
+.macro-knob small {
+  line-height: 1;
+  font-size: 10px;
+}
+
+.macro-knob strong {
+  margin-top: 2px;
+}
+
+.macro-knob small {
+  color: var(--faint);
+}
+
+.timbre-strip {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  grid-template-rows: 82px 18px 18px;
+  gap: 8px 10px;
+  align-items: end;
+}
+
+.meter {
+  grid-row: 1 / 4;
+  align-self: stretch;
+  position: relative;
+  width: 28px;
+  border-radius: 6px;
+  background: #12171d;
+  border: 1px solid #34404e;
+}
+
+.meter span {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f0c66d, #66dccf);
+}
+
+.keyrange,
+.panline {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: #12171d;
+  border: 1px solid #34404e;
+}
+
+.keyrange span {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  min-width: 5px;
+  border-radius: 999px;
+  background: #77a8ff;
+}
+
+.panline span {
+  position: absolute;
+  top: -4px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timbre-strip small {
+  color: var(--muted);
+}
+
+.param-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.param-group {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.param-group header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.param-group h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.param-group header span {
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.param-grid {
+  display: grid;
+  gap: 1px;
+}
+
+.param-row {
+  display: grid;
+  grid-template-columns: minmax(128px, 0.8fr) minmax(180px, 1.2fr);
+  gap: 10px;
+  align-items: center;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.param-row:last-child {
+  border-bottom: 0;
+}
+
+.param-label {
+  min-width: 0;
+}
+
+.param-label > span,
+.param-label small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.param-label small {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 1px;
+}
+
+.control {
+  display: grid;
+  grid-template-columns: 1fr 68px;
+  gap: 8px;
+  align-items: center;
+}
+
+.control input[type='range'] {
+  padding: 0;
+  min-height: 20px;
+  accent-color: var(--accent);
+}
+
+.control input[type='number'] {
+  width: 68px;
+}
+
+.namefield {
+  width: 100%;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.toggle-row input {
+  accent-color: var(--accent);
+}
+
+.badge {
+  grid-column: 1 / -1;
+  justify-self: start;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: center;
+  border-radius: 5px;
+  padding: 3px 5px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.badge.confirmed {
+  color: var(--ok);
+  border-color: rgba(96, 211, 148, 0.75);
+}
+
+.badge.x3-crossref {
+  color: var(--amber);
+  border-color: rgba(228, 182, 93, 0.75);
+}
+
+.badge.todo {
+  color: var(--danger);
+  border-color: rgba(239, 111, 120, 0.75);
+}
+
+.monitor {
+  padding: 16px 12px;
+  background: #1d222a;
+  border-left: 1px solid var(--line);
+}
+
+.monitor-head,
+.dump-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.monitor-head {
+  margin-bottom: 12px;
+}
+
+.monitor h3,
+.monitor h4 {
+  margin: 0;
+}
+
+.monitor-head span,
+.muted {
+  color: var(--muted);
+}
+
+.inspector-block {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: var(--panel);
+}
+
+.inspector-block h4 {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dump-card {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.dump-card:last-of-type {
+  border-bottom: 0;
+}
+
+.dump-card strong,
+.dump-card span {
+  display: block;
+}
+
+.dump-card span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.diagnostic {
+  margin: 8px 0 0;
+  color: var(--amber);
+}
+
+.monitor ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.ln {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.ln .dir {
+  color: var(--faint);
+}
+
+.ln.in .dir {
+  color: var(--accent-2);
+}
+
+.ln.out .dir {
+  color: var(--ok);
+}
+
+.ln.warn .dir {
+  color: var(--amber);
+}
+
+.ln.error .dir {
+  color: var(--danger);
+}
+
+.txt {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 7px 14px;
+  background: #20242b;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 1180px) {
+  .main {
+    grid-template-columns: 260px minmax(440px, 1fr);
+  }
+
+  .monitor {
+    display: none;
+  }
+
+  .devicebar {
+    gap: 8px;
+  }
+
+  .devicebar select {
+    min-width: 130px;
+  }
+
+  .synth-rack,
+  .combi-rack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ===========================================================================
+   NEW UI (interactive editor + librarian additions)
+   Extends the existing dark palette; nothing above is overridden.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Interactive envelope editor (.eg-editor) with draggable handles.
+   Built on top of the existing .env-display / .visual-module shells so it
+   inherits their svg sizing, but adds grab affordances and active states.
+   --------------------------------------------------------------------------- */
+.eg-editor {
+  position: relative;
+  min-width: 0;
+  touch-action: none;
+}
+
+.eg-editor svg {
+  display: block;
+  width: 100%;
+  height: 128px;
+  border-radius: 7px;
+  background:
+    radial-gradient(circle at 50% 100%, rgba(84, 199, 184, 0.14), transparent 58%), #151a21;
+  border: 1px solid #313946;
+  cursor: crosshair;
+}
+
+.eg-editor.large svg {
+  height: 168px;
+}
+
+.eg-editor.disabled svg,
+.eg-editor.locked svg {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Filled area under the envelope curve. */
+.eg-fill {
+  fill: rgba(84, 199, 184, 0.13);
+  pointer-events: none;
+}
+
+/* The envelope polyline itself. */
+.eg-line {
+  fill: none;
+  stroke: #7ee3d6;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Draggable breakpoint circles. */
+.eg-handle {
+  fill: #f0c66d;
+  stroke: #151a21;
+  stroke-width: 2;
+  cursor: grab;
+  transition:
+    fill 0.12s ease,
+    r 0.12s ease;
+}
+
+.eg-handle:hover {
+  fill: #ffd987;
+  stroke: var(--accent);
+}
+
+.eg-handle:active,
+.eg-handle.dragging {
+  fill: var(--accent);
+  cursor: grabbing;
+  stroke: #fff;
+}
+
+.eg-handle:focus-visible {
+  outline: none;
+  stroke: var(--accent-2);
+  stroke-width: 2.5;
+}
+
+/* When the whole editor is locked/disabled, handles are inert. */
+.eg-editor.disabled .eg-handle,
+.eg-editor.locked .eg-handle {
+  cursor: not-allowed;
+  fill: var(--faint);
+  stroke: #151a21;
+}
+
+.eg-editor.disabled .eg-handle:hover,
+.eg-editor.locked .eg-handle:hover {
+  fill: var(--faint);
+  stroke: #151a21;
+}
+
+/* Optional readout under the editor (re-uses .env-display span styling vibe). */
+.eg-editor > span,
+.eg-editor figcaption {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Draggable filter cutoff marker (.cutoff-handle) — used on the VDF curve.
+   --------------------------------------------------------------------------- */
+.cutoff-handle {
+  fill: var(--accent);
+  stroke: #151a21;
+  stroke-width: 2;
+  cursor: ew-resize;
+  transition: fill 0.12s ease;
+}
+
+.cutoff-handle:hover {
+  fill: #7ee3d6;
+  stroke: #fff;
+}
+
+.cutoff-handle:active,
+.cutoff-handle.dragging {
+  fill: #9fe9df;
+  stroke: #fff;
+  cursor: grabbing;
+}
+
+.cutoff-handle:focus-visible {
+  outline: none;
+  stroke: var(--accent-2);
+  stroke-width: 2.5;
+}
+
+/* A vertical guide line that some implementations draw at the cutoff x. */
+.cutoff-line {
+  stroke: rgba(84, 199, 184, 0.55);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+.curve-display.disabled svg,
+.curve-display.locked svg {
+  opacity: 0.55;
+}
+
+.curve-display.disabled .cutoff-handle,
+.curve-display.locked .cutoff-handle {
+  cursor: not-allowed;
+  fill: var(--faint);
+  stroke: #151a21;
+}
+
+/* ---------------------------------------------------------------------------
+   Disabled / locked params — for confidence 'todo' or readOnly definitions.
+   A lock affordance, dimmed control, not-allowed cursor.
+   --------------------------------------------------------------------------- */
+.param-row.param-locked {
+  position: relative;
+}
+
+.param-row.param-locked .param-label > span {
+  color: var(--muted);
+}
+
+/* Lock glyph next to the label. The component renders a 🔒 or sets a title;
+   we provide the affordance + spacing here. */
+.param-locked .lock,
+.param-label .lock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  vertical-align: -2px;
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1;
+  cursor: help;
+}
+
+.param-locked .lock::before {
+  content: '\1F512'; /* 🔒 fallback if no glyph supplied in markup */
+}
+
+.param-locked .lock:not(:empty)::before {
+  content: none; /* don't double up when the component supplies its own glyph */
+}
+
+/* Dim and freeze the whole control column for locked rows. */
+.param-locked .control,
+.param-locked .control input,
+.param-locked .control select,
+.param-locked .namefield {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.param-locked .control input,
+.param-locked .control select {
+  pointer-events: none;
+}
+
+/* Any disabled input keeps the lock affordance even outside a .param-locked row. */
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+
+input[type='range']:disabled {
+  accent-color: var(--faint);
+}
+
+/* Lock affordance attached directly to a disabled input via wrapper. */
+.control.locked {
+  position: relative;
+}
+
+.control.locked::after {
+  content: '\1F512';
+  position: absolute;
+  right: 76px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--faint);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Bank A/B sub-tabs (.bank-tabs) — a slimmer variant of the existing .tabs.
+   --------------------------------------------------------------------------- */
+.bank-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.bank-tabs button {
+  flex: 1;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--line-soft);
+  min-height: 26px;
+}
+
+.bank-tabs button:hover:not(:disabled) {
+  color: var(--text);
+  border-color: #657184;
+}
+
+.bank-tabs button.active {
+  color: var(--text);
+  background: var(--panel-3);
+  border-color: var(--accent-2);
+  font-weight: 600;
+}
+
+.bank-tabs span {
+  color: var(--faint);
+}
+
+/* ---------------------------------------------------------------------------
+   Inline rename input in the patch list (.patch-rename).
+   Sits inside a .patchlist li, occupying the .pname slot.
+   --------------------------------------------------------------------------- */
+.patch-rename {
+  width: 100%;
+  min-height: 24px;
+  padding: 2px 6px;
+  margin: -3px 0;
+  color: var(--text);
+  background: var(--panel-3);
+  border: 1px solid var(--accent-2);
+  border-radius: 5px;
+  font: inherit;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.patch-rename:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(84, 199, 184, 0.25);
+}
+
+/* Keep the row from shifting when an input replaces the static name. */
+.patchlist li.renaming {
+  background: rgba(119, 168, 255, 0.08);
+}
+
+.patchlist li.renaming:hover {
+  background: rgba(119, 168, 255, 0.08);
+}
+
+/* ---------------------------------------------------------------------------
+   Live-edit toggle switch (.live-toggle).
+   --------------------------------------------------------------------------- */
+.live-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--muted);
+  user-select: none;
+}
+
+.live-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The track. */
+.live-toggle .track,
+.live-toggle .switch {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--panel-3);
+  border: 1px solid var(--line);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+/* The knob. */
+.live-toggle .track::after,
+.live-toggle .switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #c9d2df;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+/* Checked / on state. */
+.live-toggle input:checked + .track,
+.live-toggle input:checked + .switch,
+.live-toggle.on .track,
+.live-toggle.on .switch {
+  background: rgba(84, 199, 184, 0.5);
+  border-color: var(--accent);
+}
+
+.live-toggle input:checked + .track::after,
+.live-toggle input:checked + .switch::after,
+.live-toggle.on .track::after,
+.live-toggle.on .switch::after {
+  transform: translateX(16px);
+  background: #effffb;
+}
+
+.live-toggle input:focus-visible + .track,
+.live-toggle input:focus-visible + .switch {
+  box-shadow: 0 0 0 2px rgba(119, 168, 255, 0.5);
+}
+
+.live-toggle input:disabled + .track,
+.live-toggle input:disabled + .switch,
+.live-toggle.disabled .track,
+.live-toggle.disabled .switch {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.live-toggle.disabled {
+  cursor: not-allowed;
+}
+
+/* The text label / mapped-count readout next to the switch. */
+.live-toggle .live-label {
+  color: var(--muted);
+}
+
+.live-toggle.on .live-label {
+  color: #9fe9df;
+}
+
+/* Honest mapped-count hint: shows how many params are actually live-mappable. */
+.live-toggle .live-count {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.live-toggle.on .live-count {
+  color: var(--accent);
+}
+
+/* When zero params are hardware-mapped, signal the local-only reality. */
+.live-toggle.local-only .live-count,
+.live-toggle .live-count.zero {
+  color: var(--amber);
+}
+
+/* ---------------------------------------------------------------------------
+   Export .PCG button — an action button variant in the library toolbar.
+   --------------------------------------------------------------------------- */
+.btn-export-pcg,
+.export-pcg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--accent-2);
+  background: var(--panel-2);
+  border: 1px solid rgba(119, 168, 255, 0.55);
+  font-weight: 600;
+}
+
+.btn-export-pcg:hover:not(:disabled),
+.export-pcg:hover:not(:disabled) {
+  background: var(--panel-3);
+  border-color: var(--accent-2);
+  color: var(--text);
+}
+
+.btn-export-pcg:disabled,
+.export-pcg:disabled {
+  color: var(--faint);
+  border-color: var(--line);
+  background: var(--panel-3);
+}
+
+/* ---------------------------------------------------------------------------
+   Per-dump section info in the monitor (.dump-card detail rows).
+   Adds a small key/value grid under each received dump's header.
+   --------------------------------------------------------------------------- */
+.dump-card .dump-sections,
+.dump-sections {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 6px 0 0;
+  width: 100%;
+  font-size: 12px;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.dump-sections dt,
+.dump-section-key {
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 10px;
+  align-self: center;
+}
+
+.dump-sections dd,
+.dump-section-val {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dump-sections dd strong,
+.dump-section-val strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* A wrapping list of section chips (e.g. "200 Programs · 200 Combis · Global"). */
+.dump-section-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.dump-section-chips .chip,
+.dump-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.dump-chip .count,
+.dump-section-chips .chip .count {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Colour-code the common all-data sections to echo the editor module accents. */
+.dump-chip.programs {
+  border-color: rgba(84, 199, 184, 0.5);
+  color: #9fe9df;
+}
+
+.dump-chip.combis,
+.dump-chip.combinations {
+  border-color: rgba(119, 168, 255, 0.5);
+  color: var(--accent-2);
+}
+
+.dump-chip.global,
+.dump-chip.trailing {
+  border-color: rgba(228, 182, 93, 0.5);
+  color: var(--amber);
+}
+
+/* ---------------------------------------------------------------------------
+   Drag-and-drop reordering in the patch list.
+   Each <li draggable> shows a grab cursor; while a drag is in flight the source
+   row dims (.dragging) and the row currently under the pointer draws an
+   insertion line (.drag-over, biased top/bottom by .drag-over-top/-bottom).
+   --------------------------------------------------------------------------- */
+.patchlist li[draggable] {
+  cursor: grab;
+}
+
+.patchlist li[draggable]:active {
+  cursor: grabbing;
+}
+
+/* The row being dragged: dimmed so the gap it leaves reads as "in motion". */
+.patchlist li.dragging {
+  opacity: 0.4;
+  cursor: grabbing;
+  background: rgba(119, 168, 255, 0.06);
+}
+
+/* Drop target: relative so the insertion line can be absolutely positioned. */
+.patchlist li.drag-over {
+  position: relative;
+  background: rgba(119, 168, 255, 0.06);
+}
+
+/* The insertion line. Defaults to the top edge; modifiers pick an edge. */
+.patchlist li.drag-over::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-2);
+  box-shadow: 0 0 6px rgba(119, 168, 255, 0.7);
+  pointer-events: none;
+}
+
+/* Default + explicit "insert before" → line at the top edge. */
+.patchlist li.drag-over::after,
+.patchlist li.drag-over.drag-over-top::after {
+  top: -1px;
+  bottom: auto;
+}
+
+/* "insert after" → line at the bottom edge. */
+.patchlist li.drag-over.drag-over-bottom::after {
+  top: auto;
+  bottom: -1px;
+}
+
+/* When the empty-state row is the drop target, still show a sensible line. */
+.patchlist li.empty.drag-over::after {
+  left: 8px;
+  right: 8px;
+}
+
+/* ---------------------------------------------------------------------------
+   New DeviceBar action buttons (New / Randomize / Export Names / Export .EXL).
+   Styled consistently with existing devicebar buttons; the two "Export"
+   actions borrow the blue accent treatment of .btn-export-pcg for symmetry.
+   --------------------------------------------------------------------------- */
+.devicebar .btn-new,
+.devicebar .btn-randomize,
+.devicebar .btn-export-names,
+.devicebar .btn-export-exl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* Randomize gets a subtle amber tint to flag it as a generative action. */
+.devicebar .btn-randomize {
+  color: var(--amber);
+  border-color: rgba(228, 182, 93, 0.45);
+}
+
+.devicebar .btn-randomize:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--amber);
+  background: var(--panel-3);
+}
+
+/* Export Names / Export .EXL: blue accent, matching .btn-export-pcg. */
+.devicebar .btn-export-names,
+.devicebar .btn-export-exl {
+  color: var(--accent-2);
+  border-color: rgba(119, 168, 255, 0.55);
+  font-weight: 600;
+}
+
+.devicebar .btn-export-names:hover:not(:disabled),
+.devicebar .btn-export-exl:hover:not(:disabled) {
+  background: var(--panel-3);
+  border-color: var(--accent-2);
+  color: var(--text);
+}
+
+.devicebar .btn-new:hover:not(:disabled) {
+  border-color: #657184;
+  background: var(--panel-3);
+}
+
+.devicebar .btn-new:disabled,
+.devicebar .btn-randomize:disabled,
+.devicebar .btn-export-names:disabled,
+.devicebar .btn-export-exl:disabled {
+  color: var(--faint);
+  border-color: var(--line);
+  background: var(--panel-3);
+}
+
+/* ---------------------------------------------------------------------------
+   Effect-type dropdown (.effect-select) — the N264/N364 effect list is long,
+   so this select is given more room and a roomier option font.
+   --------------------------------------------------------------------------- */
+.effect-select {
+  width: 100%;
+  min-width: 200px;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+
+/* When the effect select lives inside a param control column, let it span the
+   full width rather than being squeezed by the value cell. */
+.control .effect-select {
+  grid-column: 1 / -1;
+}
+
+.effect-select:hover:not(:disabled) {
+  border-color: #657184;
+}
+
+.effect-select:focus-visible {
+  outline: none;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 2px rgba(119, 168, 255, 0.35);
+}
+
+.effect-select option {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.effect-select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------------
+   Per-effect-type parameter groups in the Effects tab (.effect-params).
+   Each effect slot resolves to a different 8-byte field layout (effects.ts),
+   so the rows are dynamic. This wraps those rows in a slim, accented frame so
+   the two effect slots read as distinct modules within the .param-group shell.
+   Sits inside / alongside the existing .param-group + .param-grid markup.
+   --------------------------------------------------------------------------- */
+.effect-params {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* A header strip identifying which slot/effect-type these params belong to. */
+.effect-params > header,
+.effect-params .effect-params-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent);
+}
+
+.effect-params > header h3,
+.effect-params > header h4,
+.effect-params .effect-params-head strong {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* The effect-type name shown beside / under the slot title. */
+.effect-params .effect-type-name {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The slot label ("Effect 1" / "Effect 2") in faint eyebrow styling. */
+.effect-params .effect-slot {
+  color: var(--faint);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+/* The dynamic field rows reuse .param-grid / .param-row spacing. */
+.effect-params .param-grid,
+.effect-params .effect-fields {
+  display: grid;
+  gap: 1px;
+}
+
+/* When an effect slot is "No Effect" (type 0) there are no fields to show. */
+.effect-params.empty,
+.effect-params .effect-empty {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 10px 12px;
+  font-style: italic;
+}
+
+/* Two effect slots side by side on wide editors, stacking when narrow. */
+.effect-params-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+/* Accent the param-group when it carries effect params, echoing module tints. */
+.param-group.effect-params,
+.param-group.is-effects header {
+  border-color: rgba(185, 156, 255, 0.4);
+}
+
+/* ---------------------------------------------------------------------------
+   Undo / redo buttons (.history-btn) — small icon-style action buttons that
+   sit in the editor title bar next to the dirty/live pills.
+   --------------------------------------------------------------------------- */
+.history-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.history-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 32px;
+  min-height: 28px;
+  padding: 4px 9px;
+  color: var(--muted);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.history-btn:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--accent-2);
+  background: var(--panel-3);
+}
+
+.history-btn:active:not(:disabled) {
+  background: #2b333f;
+}
+
+.history-btn:focus-visible {
+  outline: none;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 2px rgba(119, 168, 255, 0.35);
+}
+
+.history-btn:disabled {
+  opacity: 0.4;
+  color: var(--faint);
+  border-color: var(--line);
+  background: var(--panel-3);
+  cursor: not-allowed;
+}
+
+/* Optional text label next to the glyph (hidden on tight layouts elsewhere). */
+.history-btn .history-label {
+  color: inherit;
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------------------------
+   Bank-diff "Changes" block in the monitor (.diff-summary).
+   Lists params that differ from the last received/saved bank, with each
+   changed row highlighted (.changed). Lives inside an .inspector-block.
+   --------------------------------------------------------------------------- */
+.diff-summary {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Header row: count of changes + an optional "revert all" affordance. */
+.diff-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.diff-summary-head .diff-count {
+  color: var(--amber);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Empty state: nothing differs from the reference bank. */
+.diff-summary .diff-empty {
+  color: var(--faint);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* One changed parameter: label on the left, old -> new on the right. */
+.diff-summary .diff-row,
+.diff-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 12px;
+}
+
+.diff-summary .diff-row:last-child,
+.diff-row:last-child {
+  border-bottom: 0;
+}
+
+.diff-row .diff-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+/* The patch / slot that owns the change (faint context). */
+.diff-row .diff-where {
+  color: var(--faint);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* old -> new value pair, monospace for alignment. */
+.diff-row .diff-values {
+  justify-self: end;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.diff-row .diff-old {
+  color: var(--faint);
+  text-decoration: line-through;
+}
+
+.diff-row .diff-arrow {
+  color: var(--faint);
+  margin: 0 5px;
+}
+
+.diff-row .diff-new {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+/* Changed-row highlight — applied to the diff row (and reusable on patchlist
+   rows / param rows that differ from the reference bank). */
+.changed,
+.diff-row.changed {
+  background: rgba(228, 182, 93, 0.1);
+}
+
+.diff-row.changed {
+  border-left: 2px solid var(--amber);
+  padding-left: 6px;
+}
+
+/* A changed parameter row inside the editor grid. */
+.param-row.changed {
+  background: rgba(228, 182, 93, 0.08);
+}
+
+.param-row.changed .param-label > span {
+  color: var(--amber);
+}
+
+/* A changed patch in the library list (its name differs from reference). */
+.patchlist li.changed .pname {
+  color: var(--amber);
+}
+
+/* ---------------------------------------------------------------------------
+   Timbre Program-name dropdown (.timbre-program) — a <select> of program names
+   inside a combi TimbreStrip. The name list can be long, so it gets ellipsis
+   handling and matches the slim controls used elsewhere in the strip.
+   --------------------------------------------------------------------------- */
+.timbre-program {
+  width: 100%;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 2px 6px;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.timbre-program:hover:not(:disabled) {
+  border-color: #657184;
+}
+
+.timbre-program:focus-visible {
+  outline: none;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 2px rgba(119, 168, 255, 0.35);
+}
+
+.timbre-program option {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.timbre-program:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* When the program dropdown sits in the timbre-strip's small caption area,
+   let it span the full strip width below the meters. */
+.timbre-strip .timbre-program {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+
+/* ===========================================================================
+   GLOBAL entity (selector + editor)
+   The GLOBAL block is a single, unique entity (master tune, transpose, scale,
+   MIDI/setup) — not a 200-slot bank. So instead of a counted Programs/Combis
+   tab it gets a one-off "Global" row/button under the library tabs, and the
+   editor reuses the .param-group / .param-row shell with an amber accent to
+   echo the existing .dump-chip.global colour-coding.
+   Extends the dark palette; nothing above is overridden.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Library selector — the single "Global" entity row/button beneath the
+   Programs/Combis .tabs. Full-width (it is the lone item of its kind) and
+   tinted amber, the colour already used for the global all-data section.
+   --------------------------------------------------------------------------- */
+.global-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 6px 11px;
+  min-height: 30px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line-soft);
+  border-radius: 7px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* When wrapped in a .tabs row for layout parity with the other selectors. */
+.tabs .global-tab,
+.tabs button.global-tab {
+  flex: 1;
+}
+
+.global-tab:hover:not(:disabled) {
+  color: var(--text);
+  border-color: rgba(228, 182, 93, 0.55);
+  background: rgba(228, 182, 93, 0.06);
+}
+
+/* Selected / active global entity — amber accent, echoing .dump-chip.global. */
+.global-tab.active,
+.global-tab[aria-selected='true'] {
+  color: var(--amber);
+  background: rgba(228, 182, 93, 0.1);
+  border-color: rgba(228, 182, 93, 0.7);
+  font-weight: 600;
+}
+
+.global-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* A small leading glyph / dot marking the entity. The component may supply a
+   ⚙ or similar; we provide spacing and a fallback marker. */
+.global-tab .global-icon,
+.global-tab .global-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px rgba(228, 182, 93, 0.45);
+}
+
+/* The "Global" label takes the remaining width; an optional trailing hint
+   (e.g. "33 bytes") sits faint at the end, mirroring the counted tabs' span. */
+.global-tab .global-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.global-tab span,
+.global-tab .global-hint {
+  color: var(--faint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.global-tab.active span,
+.global-tab.active .global-hint {
+  color: rgba(228, 182, 93, 0.85);
+}
+
+/* ---------------------------------------------------------------------------
+   Global editor — reuses the .editor / .param-group shell. These rules only
+   add the amber accent treatment so the Global entity reads as distinct from
+   Program/Combi editors, and tidy the single-column param layout.
+   --------------------------------------------------------------------------- */
+.global-editor .editor-title h2 {
+  /* Lone entity has no slot number; keep the heading aligned with others. */
+  letter-spacing: 0;
+}
+
+/* Amber eyebrow over the Global editor title, matching the selector accent. */
+.global-editor .eyebrow,
+.editor-title .eyebrow.global {
+  color: var(--amber);
+}
+
+/* The param-group(s) carrying GLOBAL_PARAMS. A left amber rule + header tint
+   distinguishes them from the teal/blue Program/Combi groups. */
+.param-group.global-group,
+.global-editor .param-group {
+  border-color: rgba(228, 182, 93, 0.4);
+}
+
+.param-group.global-group header,
+.global-editor .param-group header {
+  background: linear-gradient(180deg, rgba(228, 182, 93, 0.06), transparent);
+  border-bottom-color: rgba(228, 182, 93, 0.28);
+}
+
+.param-group.global-group h3,
+.global-editor .param-group h3 {
+  color: var(--text);
+}
+
+/* GLOBAL has relatively few params; constrain the auto-fit grid so a single
+   group doesn't stretch absurdly wide on large editors. */
+.global-params {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 14px;
+  align-items: start;
+  max-width: 820px;
+}
+
+/* master_tune@0 is the confirmed anchor param — give it a subtle marker so it
+   reads as the trusted reference, without overriding .param-row layout. */
+.global-params .param-row.global-anchor,
+.global-editor .param-row.global-anchor {
+  border-left: 2px solid rgba(228, 182, 93, 0.55);
+  padding-left: 10px;
+}
+
+.global-params .param-row.global-anchor .param-label > span,
+.global-editor .param-row.global-anchor .param-label > span {
+  color: var(--amber);
+}
+
+/* ===========================================================================
+   MIDI-LEARN UI
+   Lets the user map any control's realtime PARAM_CHANGE number by clicking a
+   small "learn" button, then twiddling the matching knob on the synth. The
+   button sits in the .param-label / .param-row; while waiting for the synth it
+   enters a pulsing .learning state; once mapped a .live-badge shows the realtime
+   number (e.g. "live #25"). Pure CSS, extends the dark palette; nothing above
+   is overridden.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   .learn-btn — small, subtle trigger that sits beside a param label/control.
+   Defaults to a quiet ghost button so it doesn't compete with the param value.
+   --------------------------------------------------------------------------- */
+.learn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 20px;
+  padding: 2px 7px;
+  color: var(--faint);
+  background: transparent;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 0.12s ease,
+    border-color 0.12s ease,
+    background 0.12s ease;
+}
+
+.learn-btn:hover:not(:disabled) {
+  color: var(--accent-2);
+  border-color: rgba(119, 168, 255, 0.55);
+  background: rgba(119, 168, 255, 0.07);
+}
+
+.learn-btn:active:not(:disabled) {
+  background: rgba(119, 168, 255, 0.12);
+}
+
+.learn-btn:focus-visible {
+  outline: none;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 2px rgba(119, 168, 255, 0.35);
+}
+
+.learn-btn:disabled {
+  opacity: 0.4;
+  color: var(--faint);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+/* Optional leading glyph (the component may supply a target/crosshair icon).
+   Provide a fallback marker + spacing without forcing one if markup has its own. */
+.learn-btn .learn-icon:empty::before {
+  content: '\25CE'; /* ◎ bullseye fallback */
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------------------------------
+   .learning — armed state: the button (or its row) is waiting for the synth to
+   send a PARAM_CHANGE. Pulses an accent ring so it reads as "listening".
+   Can be applied to the button itself or to a wrapping .param-row.
+   --------------------------------------------------------------------------- */
+.learn-btn.learning,
+.param-row.learning .learn-btn,
+.learning > .learn-btn {
+  color: #c2dcff;
+  border-color: var(--accent-2);
+  background: rgba(119, 168, 255, 0.14);
+  animation: learn-pulse 1.1s ease-in-out infinite;
+}
+
+.learn-btn.learning:hover:not(:disabled),
+.param-row.learning .learn-btn:hover:not(:disabled) {
+  color: #e7f0ff;
+  background: rgba(119, 168, 255, 0.2);
+}
+
+/* Pulsing glow ring — keyed off the blue accent used for incoming MIDI (.ln.in). */
+@keyframes learn-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(119, 168, 255, 0.5),
+      0 0 6px rgba(119, 168, 255, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px rgba(119, 168, 255, 0),
+      0 0 12px rgba(119, 168, 255, 0.55);
+  }
+}
+
+/* Highlight the whole param-row while it is the active learn target, so the
+   user knows which control they are mapping even if the button is small. */
+.param-row.learning {
+  background: rgba(119, 168, 255, 0.07);
+  box-shadow: inset 2px 0 0 var(--accent-2);
+}
+
+.param-row.learning .param-label > span {
+  color: #c2dcff;
+}
+
+/* A short "waiting for synth…" hint the component may render beside the button
+   while armed. Animated ellipsis-friendly: faint, italic, pulsing opacity. */
+.learn-hint,
+.param-row.learning .learn-hint {
+  color: var(--accent-2);
+  font-size: 11px;
+  font-style: italic;
+  white-space: nowrap;
+  animation: learn-hint-blink 1.1s ease-in-out infinite;
+}
+
+@keyframes learn-hint-blink {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Respect reduced-motion: drop the pulsing, keep a static armed appearance. */
+@media (prefers-reduced-motion: reduce) {
+  .learn-btn.learning,
+  .param-row.learning .learn-btn,
+  .learning > .learn-btn,
+  .learn-hint,
+  .param-row.learning .learn-hint {
+    animation: none;
+  }
+
+  .learn-btn.learning,
+  .param-row.learning .learn-btn,
+  .learning > .learn-btn {
+    box-shadow:
+      0 0 0 2px rgba(119, 168, 255, 0.45),
+      0 0 8px rgba(119, 168, 255, 0.5);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   .live-badge — shown once a control is mapped to a realtime PARAM_CHANGE
+   number. Reads like "live #25". Teal accent to echo the .pill.live / live-edit
+   treatment elsewhere, signalling a confirmed hardware-mapped param.
+   --------------------------------------------------------------------------- */
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 18px;
+  padding: 1px 7px 1px 6px;
+  color: #9fe9df;
+  background: rgba(84, 199, 184, 0.12);
+  border: 1px solid rgba(84, 199, 184, 0.55);
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A small leading dot so the badge reads as a "live" indicator at a glance,
+   matching the .led.on / .dot affordances used elsewhere. */
+.live-badge::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(84, 199, 184, 0.7);
+}
+
+/* The realtime number itself (e.g. "#25") — brighter, monospace-aligned. */
+.live-badge .live-num,
+.live-badge strong {
+  color: #effffb;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The "live" word, kept quieter than the number. */
+.live-badge .live-word {
+  color: #9fe9df;
+  text-transform: lowercase;
+}
+
+/* Confirmed-from-paramMap variant (e.g. VDF Cutoff #25): subtle "ok" tint so a
+   factory-confirmed mapping reads distinctly from a user-learned one. */
+.live-badge.confirmed {
+  color: var(--ok);
+  border-color: rgba(96, 211, 148, 0.6);
+  background: rgba(96, 211, 148, 0.1);
+}
+
+.live-badge.confirmed::before {
+  background: var(--ok);
+  box-shadow: 0 0 6px rgba(96, 211, 148, 0.7);
+}
+
+/* When the badge doubles as a clickable affordance (re-learn / clear mapping),
+   give it button-like hover feedback without changing its resting look. */
+button.live-badge,
+.live-badge.clickable {
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease;
+}
+
+button.live-badge:hover:not(:disabled),
+.live-badge.clickable:hover {
+  background: rgba(84, 199, 184, 0.2);
+  border-color: var(--accent);
+}
+
+button.live-badge:focus-visible,
+.live-badge.clickable:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(84, 199, 184, 0.4);
+}
+
+/* Newly-mapped flash — a one-shot confirmation pulse the component can toggle
+   by adding .just-learned right after a successful learn. */
+.live-badge.just-learned {
+  animation: live-badge-flash 0.6s ease-out 1;
+}
+
+@keyframes live-badge-flash {
+  0% {
+    background: rgba(84, 199, 184, 0.5);
+    box-shadow: 0 0 0 4px rgba(84, 199, 184, 0.35);
+  }
+  100% {
+    background: rgba(84, 199, 184, 0.12);
+    box-shadow: 0 0 0 0 rgba(84, 199, 184, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-badge.just-learned {
+    animation: none;
+  }
+}

@@ -1,0 +1,32 @@
+appId: net.n364.editor-librarian
+productName: N364 Editor & Librarian
+copyright: Copyright © 2026 Rudy Wolf
+
+directories:
+  output: dist
+  buildResources: resources
+
+files:
+  - out/**/*
+  - package.json
+
+# The native MIDI addon must live outside the asar so it can be loaded at runtime.
+asarUnpack:
+  - '**/node_modules/@julusian/midi/**'
+
+mac:
+  category: public.app-category.music
+  identity: null
+  icon: resources/icon.icns
+  target:
+    - dmg
+    - zip
+
+win:
+  target:
+    - nsis
+
+linux:
+  target:
+    - AppImage
+  category: Audio
