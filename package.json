@@ -38,6 +38,7 @@
     "electron": "^45.6.0",
     "electron-builder": "^26.18.0",
     "electron-vite": "^3.1.0",
+    "esbuild": "^0.25.12",
     "eslint": "^8.57.0",
     "eslint-plugin-react": "^7.34.3",
     "eslint-plugin-react-hooks": "^4.6.2",
@@ -47,5 +48,36 @@
     "typescript": "^5.5.4",
     "vite": "^6.4.6",
     "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.8"
+    },
+    "@electron/universal": {
+      "minimatch": "^11.0.8",
+      "dir-compare": {
+        "minimatch": "^3.0.5"
+      }
+    },
+    "app-builder-lib": {
+      "minimatch": "^11.0.8",
+      "tar": "^8.0.2",
+      "node-gyp": {
+        "tar": "^7.5.7"
+      },
+      "@electron/asar": {
+        "minimatch": "^3.0.4",
+        "glob": {
+          "minimatch": "^3.1.1"
+        }
+      },
+      "ejs": {
+        "jake": {
+          "filelist": {
+            "minimatch": "^5.0.1"
+          }
+        }
+      }
+    }
   }
 }
