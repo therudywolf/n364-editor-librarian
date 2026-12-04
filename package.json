@@ -22,7 +22,8 @@
     "fixtures:fetch": "node scripts/fetch-public-fixtures.mjs",
     "dist": "electron-vite build && electron-builder",
     "dist:mac": "electron-vite build && electron-builder --mac",
-    "dist:win": "electron-vite build && electron-builder --win"
+    "dist:win": "electron-vite build && electron-builder --win",
+    "screenshots": "node tools/make-screenshots.mjs"
   },
   "optionalDependencies": {
     "@julusian/midi": "^3.1.1"

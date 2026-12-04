@@ -492,11 +492,12 @@ function TimbreStrip(props: {
 
 /**
  * A control is "Learn"-able when it carries a realtime number — i.e. it's a
- * numeric/enum/bit control (not a name field). The realtime PARAM_CHANGE number,
+ * numeric/enum/bit control (not a name field) that is not locked: a read-only
+ * or `todo` control cannot be edited, so there is nothing to learn for it. The realtime PARAM_CHANGE number,
  * if known, is either the in-app learned mapping or the def's static `change`.
  */
 function isLearnable(def: ParamDef): boolean {
-  return def.type !== 'name';
+  return def.type !== 'name' && !isLocked(def);
 }
 
 function ParamRow(props: {

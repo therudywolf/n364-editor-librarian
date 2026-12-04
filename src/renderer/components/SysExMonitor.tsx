@@ -87,7 +87,7 @@ export function SysExMonitor(props: Props): JSX.Element {
               <span>{dumpSummary(dump)}</span>
               <span className="muted">{dump.raw.length} unpacked bytes{dump.source ? ` · ${dump.source}` : ''}</span>
             </div>
-            <span className={`badge ${dump.checksum.confidence}`}>{dump.checksum.status}</span>
+            <span className={`badge ${dump.checksum.status === 'unknown' ? 'neutral' : dump.checksum.confidence}`}>{dump.checksum.status}</span>
           </div>
         ))}
         {warnings.map((warning) => (

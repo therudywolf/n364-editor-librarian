@@ -188,7 +188,8 @@ export function EnvelopeEditor(props: Props): JSX.Element {
         <span className="eg-stages">
           {stages.map((stage) => (
             <small key={stage.def.id} className={isLocked(stage) ? 'eg-stage-locked' : ''}>
-              {stage.def.label.replace(/^OSC\d+\s+/, '').replace(/^VD[AF]\s+EG\s+/, '')}: {stage.value}
+              <span>{stage.def.label.replace(/^OSC\d+\s+/, '').replace(/^VD[AF]\s+EG\s+/, '')}</span>
+              <span className="eg-stage-value">{stage.value}</span>
             </small>
           ))}
         </span>

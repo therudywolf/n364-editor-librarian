@@ -11,6 +11,13 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - CI and release workflows install with `npm ci` (the lockfile is committed).
 - Dependencies updated to close 137 Dependabot alerts: Electron 31 to 45, electron-builder 24 to 26, electron-vite 2 to 3, Vite 5 to 6, Vitest 1 to 4. Node 22.12 or newer is required.
 
+### Fixed
+
+- Envelope cards: the title and each stage value are on their own lines.
+- Toolbar wraps onto a second row at 1280 px; no horizontal scrollbar, no truncated labels.
+- Inspector lists a received All-Data dump instead of "No SysEx data loaded".
+- No Learn button on locked (`todo` or read-only) parameters.
+
 ### Removed
 
 - `scripts/init-git.sh` and `scripts/init-git.ps1` (one-time scaffolding scripts).

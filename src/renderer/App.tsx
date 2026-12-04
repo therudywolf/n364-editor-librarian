@@ -12,6 +12,7 @@ import {
   markSource,
   movePatch,
   removePatch,
+  upsertDumps,
   renamePatch,
   updatePatchRaw,
 } from '../shared/library/library';
@@ -227,16 +228,7 @@ export function App(): JSX.Element {
         if (d.kind === 'program' && patches.length) setPrograms(patches);
         if (d.kind === 'combination' && patches.length) setCombis(patches);
       }
-      setDumps((prev) => {
-        const next = prev.slice();
-        for (const dump of incoming) {
-          const key = `${dump.source ?? 'device'}:${dump.func}`;
-          const idx = next.findIndex((d) => `${d.source ?? 'device'}:${d.func}` === key);
-          if (idx >= 0) next[idx] = dump;
-          else next.push(dump);
-        }
-        return next;
-      });
+      setDumps((prev) => upsertDumps(prev, incoming));
     },
     [],
   );
@@ -267,6 +259,8 @@ export function App(): JSX.Element {
         setGlobalPatch(gPatch);
         setTrailingRaw(sections.trailingRaw.slice());
         setAllDataRaw(bytes.slice());
+        // Record the dump itself so the inspector lists it like any other dump.
+        setDumps((prev) => upsertDumps(prev, parseSyx(bytes, source)));
         pushLog(
           'in',
           `ALL_DATA_DUMP → ${progs.length} programs + ${combos.length} combinations + GLOBAL`,

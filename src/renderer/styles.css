@@ -2229,3 +2229,60 @@ button.live-badge:focus-visible,
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Toolbar: wrap onto a second row instead of overflowing at 1280 px, and keep
+   labels and the "N mapped" badge on one line.
+   --------------------------------------------------------------------------- */
+.devicebar {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.devicebar button,
+.devicebar .live-toggle span,
+.devicebar .traffic span {
+  white-space: nowrap;
+}
+
+.devicebar .live-toggle .badge {
+  flex: none;
+  max-width: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Envelope card legend: title on its own line, one "stage ... value" row each.
+   --------------------------------------------------------------------------- */
+.eg-legend {
+  margin-top: 8px;
+}
+
+.eg-label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.eg-stages {
+  display: grid;
+  gap: 2px;
+}
+
+.eg-stages small {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.eg-stage-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--text, inherit);
+}
+
+/* Checksum not known for this dump type: neutral, not an error colour. */
+.badge.neutral {
+  color: var(--muted);
+  border-color: var(--line);
+}

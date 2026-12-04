@@ -1,4 +1,4 @@
-import type { Patch } from '../korg/model';
+import type { Patch, SysExDump } from '../korg/model';
 import { COMBI_PARAMS, PROGRAM_PARAMS } from '../korg/paramMap';
 import { bankKindForPatchKind, clonePatch, type BankKind } from '../korg/patchBank';
 import { writeParam } from '../korg/paramValue';
@@ -12,6 +12,21 @@ export interface BankDiff {
 
 function nameDef(kind: BankKind) {
   return (kind === 'programs' ? PROGRAM_PARAMS : COMBI_PARAMS).find((def) => def.id === 'name');
+}
+
+/**
+ * Add `incoming` dumps to `prev`, replacing an earlier dump with the same
+ * source and function code. Returns a new array; `prev` is not changed.
+ */
+export function upsertDumps(prev: SysExDump[], incoming: SysExDump[]): SysExDump[] {
+  const next = prev.slice();
+  for (const dump of incoming) {
+    const key = `${dump.source ?? 'device'}:${dump.func}`;
+    const idx = next.findIndex((d) => `${d.source ?? 'device'}:${d.func}` === key);
+    if (idx >= 0) next[idx] = dump;
+    else next.push(dump);
+  }
+  return next;
 }
 
 export function markSource(patches: Patch[], source: string): Patch[] {
