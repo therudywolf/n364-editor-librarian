@@ -44,7 +44,7 @@ The native MIDI addon `@julusian/midi` is optional: without it the app still ope
 ## What is not here
 
 - **Korg data.** The factory preload, the manuals and the author's hardware captures are not redistributed; `test/fixtures/` is in `.gitignore`. `npm run fixtures:fetch` downloads Korg's public preload zip into `test/fixtures/public/`.
-- **Test data.** The 62 tests need none of it. Only `scripts/smoke.cjs` (a hidden-window launch check of the built app, run with Electron) reads an All-Data dump of your own from `test/fixtures/hw/n364-alldata-dump.syx`.
+- **Test data.** The 64 tests need none of it. Only `scripts/smoke.cjs` (a hidden-window launch check of the built app, run with Electron) reads an All-Data dump of your own from `test/fixtures/hw/n364-alldata-dump.syx`.
 - **Installers.** No release is published. Tried: a Windows `--dir` build. Not tried: the NSIS installer, macOS, Linux.
 
 ## Repository layout
@@ -66,7 +66,7 @@ The protocol in one line: `F0 42 3n 35 <func> … F7`, Korg `0x42`, model `0x35`
 
 ```bash
 npm run typecheck
-npm test             # 62 tests in 13 files, about a second
+npm test             # 64 tests in 14 files, about a second
 npm run lint
 npm run build        # main, preload and renderer into out/
 ```

@@ -1,48 +1,40 @@
-# STATUS
+# Status
 
-Обновлено 03.12.2026.
+Stage: **alpha**, version `0.1.0` (`package.json`). There is no release, tag or installer yet; the app runs from source (Node 22.12 or newer, Electron 45). Licence: PolyForm Noncommercial 1.0.0 (source-available, not open source). Not affiliated with Korg.
 
-## Что это
+## What works
 
-n364-editor-librarian: десктопный MIDI-редактор и SysEx-библиотекарь для Korg N264/N364 (Electron 45, React 18, ядро SysEx на TypeScript в `src/shared`). Версия `0.1.0` (`package.json`), релизов и тегов нет. Ветка `main`. Лицензия PolyForm Noncommercial 1.0.0: source-available, не open source. README на английском и русском.
+- Librarian for the 200 programs and 200 combinations of the Korg N264 and N364: search, rename, reorder, copy between banks, undo and redo, diff against the loaded state.
+- Files: `.syx`, KORG5 `.PCG` and `.EXL` open and save, CSV export of patch names. A saved `.syx` or `.PCG` is parsed again and logged as PASS or FAIL.
+- Program and combination editor with envelope graphs and 47 effect types; a parameter whose offset is not confirmed is locked instead of guessed.
+- MIDI: receiving Program, Combination and All-Data dumps, sending All-Data and waiting for the ACK, live edit with MIDI-learn, a SysEx monitor. The native MIDI addon is optional; without it the app works as a file librarian.
 
-История репозитория собрана заново перед открытием: один коммит, прежняя история хранится только в приватном бандле.
+The README describes each of these in detail.
 
-## Что проверено (03.12.2026)
+## What is verified, and how
 
-| Проверка | Результат |
+| Check | Result |
 |---|---|
-| `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`, Windows 11, Node 24.18 | зелёные; тестов 62 в 13 файлах, пропущенных нет |
-| gitleaks 8.30.1 | дерево и вся история (`--log-opts=--all`): 0 находок |
-| ручной проход по всем коммитам и файлам | почты, телефоны, адреса, домены, пути `C:\Users`, `/home`, токены, серийники: ничего. Остаётся только имя автора в `LICENSE`, `NOTICE`, `package.json` и контакты в `SECURITY.md` (почта `itsrudywolf@gmail.com`, `t.me/rudy_wolf`): так задумано. Прежней почты нет ни в файлах, ни в авторах коммитов |
-| авторы коммитов | только владелец (две формы noreply-адреса GitHub), чужих авторов и вендорных файлов нет |
-| лицензия | `LICENSE` побайтово совпадает с текстом PolyForm Noncommercial 1.0.0 из репо polyform-licenses (тег 1.0.0), `NOTICE` с Required Notice. В поставку (Electron 45, React 18, `@julusian/midi` и их зависимости) входят только MIT, ISC и Apache-2.0; Chromium внутри Electron под своими лицензиями (`THIRD_PARTY_NOTICES.md`). Копилефтного кода нет |
-| чужие материалы | в git нет файлов Korg, `pcg.h`, мануалов и аппаратных захватов (`test/fixtures/` и `pcg.h` в `.gitignore`); `docs/research` — собственные заметки со ссылками. Убраны ссылки на неофициальные копии сервис-мануала. Исключение: два блока default-значений init-патча (164 и 136 байт) в `patchGen.ts`, прочитанные из заводского файла Korg, оговорены в `THIRD_PARTY_NOTICES.md` |
-| README против кода | каждое утверждение сверено (и повторно независимым просмотром). Исправлено: сохранение `.PCG` пишет Global и Drum нулями (`patchPcgInPlace` есть в ядре, но интерфейс его не вызывает); самопроверка экспорта идёт после записи файла, а не до; тестов с заводскими данными нет, фикстура нужна только `scripts/smoke.cjs`; в ROADMAP «`.PCG` без потерь» отмечено сделанным, хотя не подключено |
-| `npm audit` | 12 (0 critical, 1 high, 11 moderate). Это `tar` внутри electron-builder и цепочка `minimatch`: нужны мажорные версии, которые родители пока не принимают; работают только при упаковке. Живые алерты Dependabot (137) закрыты PR #1 |
-| smoke собранного приложения на Electron 45, `electron-builder --win --dir` | прогнаны 03.12.2026 при обновлении зависимостей (окно, preload, MIDI-аддон, синтетический ALL_DATA); на этой ветке не повторялись, `scripts/smoke.cjs` ждёт собственный дамп в `test/fixtures/hw/` |
+| `npm test` (Vitest), Windows 11, Node 24.18 | 64 tests in 14 files, all passed, none skipped |
+| `npm run typecheck`, `npm run lint`, `npm run build` | clean |
+| CI | typecheck and tests on Linux; compile on macOS and Windows |
+| gitleaks 8.30.1 on the tree and the full history | no findings |
+| Protocol facts marked `confirmed` in [SYSEX.md](SYSEX.md) | checked by the author on a real N364 (framing, 7-bit packing, block sizes, All-Data layout, a few parameters); the captures themselves are not in the repository |
 
-Не проверено: macOS (dmg, zip, подпись), установщик NSIS, работа с живым N364 по MIDI после обновления до Electron 45, сборка `@julusian/midi` из исходников (аддон идёт с prebuilds), происхождение иконки (`resources/`): файлы без метаданных, на логотип Korg не похожи. Утверждения о проверке на настоящем N364 (метки `confirmed` в `docs/SYSEX.md`, захваты) идут со слов автора: захватов в репо нет.
+## Known limits
 
-## Данные и секреты вне git
+- The rest of the parameter map comes from Korg X3 documentation and is tagged `x3-crossref` or `todo`; it has not been checked on a real N364.
+- Saving a `.PCG` writes programs, combinations and their name directories; the Global and Drum sections are written as zeros. `patchPcgInPlace()` keeps them intact but is not wired to the UI and has no test yet.
+- Not verified: macOS builds (dmg, zip, signing), the NSIS installer, Linux, and a live N364 session with the current Electron 45 build.
+- The native MIDI addon ships as prebuilt binaries; building it from source was not tried.
+- The init program and init combination templates in `src/shared/korg/patchGen.ts` (164 and 136 bytes) were read from a Korg factory file; see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+- `npm audit` reports advisories in build-time tooling (`tar` and `minimatch` inside electron-builder) that only matter when packaging.
 
-Заводской preload Korg (с korg.com), аппаратные `.syx`-захваты в `test/fixtures/` (в `.gitignore`), `pcg.h` для `docs/research/` (в `.gitignore`), `.env*`, ключи (`*.pem`, `*.p12`, `id_rsa*`). Секретов в репо нет.
+## Not done
 
-## Чек-лист публикации
+- No published release or installer; the roadmap is in [ROADMAP.md](ROADMAP.md).
+- Host-initiated dump requests, the Global and Drum dump formats and single-bank `0x4C` / `0x4D` header details still need captures from the synth.
 
-- [x] gitleaks по дереву и всей истории: 0 находок
-- [x] ручной проход по истории и дереву на имена, контакты, адреса, пути, серийники, токены
-- [x] `.gitignore`, `.gitleaks.toml`, `.pre-commit-config.yaml`, `SECURITY.md`
-- [x] `typecheck`, `test` (62), `lint`, `build`
-- [x] README на английском и русском: каждое утверждение сверено с кодом
-- [x] лицензия: `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, `package.json`, `electron-builder.yml`, `docs/CONTRIBUTING.md` согласованы; про сам проект нигде не сказано «MIT» или «open source» (остались оговорка «не open source» и лицензии зависимостей)
-- [x] чужие материалы: ссылки вместо файлов, init-шаблоны оговорены
-- [x] `CHANGELOG.md`, `docs/research/README.md`
-- [x] описание и topics на GitHub на английском
-- [ ] при открытии: secret scanning, push protection и private vulnerability reporting (включаются на публичном репо), проверить зелёный CI на `main`
-- [x] история репо собрана заново: один коммит без прежних, прежняя история только в приватном бандле
-- [ ] открытое решение: оставить init-шаблоны из `patchGen.ts` (значения по умолчанию из заводского файла Korg) или заменить синтетическими
+## Data kept outside git
 
-## Прежние имена
-
-Репо не переименовывалось. Название продукта в окне и установщике: «N364 Editor & Librarian».
+Korg factory data, hardware captures (`test/fixtures/`) and the third-party `pcg.h` are not redistributed and are listed in `.gitignore`.
