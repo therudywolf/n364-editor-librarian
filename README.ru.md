@@ -44,7 +44,7 @@ npm run dev          # приложение с hot reload
 ## Чего здесь нет
 
 - **Данных Korg.** Заводской preload, мануалы и аппаратные захваты автора не распространяются; `test/fixtures/` в `.gitignore`. `npm run fixtures:fetch` скачивает публичный zip с preload с сайта Korg в `test/fixtures/public/`.
-- **Тестовых данных.** 62 теста без них обходятся. Только `scripts/smoke.cjs` (проверка запуска собранного приложения в скрытом окне, через Electron) читает ваш собственный дамп All-Data из `test/fixtures/hw/n364-alldata-dump.syx`.
+- **Тестовых данных.** 64 теста без них обходятся. Только `scripts/smoke.cjs` (проверка запуска собранного приложения в скрытом окне, через Electron) читает ваш собственный дамп All-Data из `test/fixtures/hw/n364-alldata-dump.syx`.
 - **Установщиков.** Релиза нет. Пробовал: сборку `--dir` на Windows. Не пробовал: установщик NSIS, macOS, Linux.
 
 ## Раскладка
@@ -66,7 +66,7 @@ npm run dev          # приложение с hot reload
 
 ```bash
 npm run typecheck
-npm test             # 62 теста в 13 файлах, около секунды
+npm test             # 64 теста в 14 файлах, около секунды
 npm run lint
 npm run build        # main, preload и renderer в out/
 ```

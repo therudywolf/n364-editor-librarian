@@ -9,6 +9,8 @@
 > [`src/shared/korg/`](../src/shared/korg). Keep this document and that code in
 > sync.
 
+Source of the parameter tables (offsets, ranges, effect layouts): transcribed by hand from `pcg.h` by Peter Lazarus (freeware), see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md); only protocol facts were taken.
+
 ## 1. Device family
 
 The N264 (76-key) and N364 (61-key) are 1996 AI²-synthesis ROMplers. They share

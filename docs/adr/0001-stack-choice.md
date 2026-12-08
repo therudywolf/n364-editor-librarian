@@ -2,9 +2,9 @@
 
 - **Status:** Accepted
 - **Date:** 2026-05-31
-- **Context:** Reference tool is MidiQuest (native desktop). The codebase will be
-  extended largely by coding agents and must build into
-  installers for macOS and Windows.
+- **Context:** Reference tool is MidiQuest (native desktop). The codebase must
+  stay easy to extend (strict types and tests keep changes safe) and must build
+  into installers for macOS and Windows.
 
 ## Decision
 
@@ -16,9 +16,9 @@ process via **`@julusian/midi`** (RtMidi), packaged by **electron-vite** +
 
 | Option | Pros | Cons |
 | ------ | ---- | ---- |
-| **Electron + TS + React** (chosen) | Easiest for agents to author/extend; trivial cross-platform packaging; byte-level SysEx is simple in TS; richest UI for hundreds of parameters; huge ecosystem | Larger binaries (~100 MB); Electron security needs care (mitigated, see ARCHITECTURE) |
-| Tauri + Rust (`midir`) | Tiny native binaries; smaller attack surface | Two languages raise the bar for agents; fewer synth-editor references; fiddlier native MIDI bridge |
-| JUCE (C++) | Industry standard; matches MidiQuest/KnobKraft/Ctrlr; native; can build VST/AU | Hardest for an agent to keep green in CI (CMake + Xcode + MSVC); slowest iteration |
+| **Electron + TS + React** (chosen) | Easiest to extend, with strict types and tests keeping changes safe; trivial cross-platform packaging; byte-level SysEx is simple in TS; richest UI for hundreds of parameters; huge ecosystem | Larger binaries (~100 MB); Electron security needs care (mitigated, see ARCHITECTURE) |
+| Tauri + Rust (`midir`) | Tiny native binaries; smaller attack surface | Two languages raise the bar for contributors; fewer synth-editor references; fiddlier native MIDI bridge |
+| JUCE (C++) | Industry standard; matches MidiQuest/KnobKraft/Ctrlr; native; can build VST/AU | Hardest to keep green in CI (CMake + Xcode + MSVC); slowest iteration |
 | Python + PySide6 + `mido` | Fast prototyping; simple SysEx | Cross-platform packaging (PyInstaller) more fragile; less polished UI |
 
 ## Consequences

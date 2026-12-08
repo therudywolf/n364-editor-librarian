@@ -6,10 +6,10 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Changed
 
-- Licence: PolyForm Noncommercial 1.0.0 instead of MIT (`LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`). The repository was private until now and was never published under MIT.
-- README in English and Russian, rewritten against the code; `docs/STATUS.md` holds the publication checklist.
+- Licence: PolyForm Noncommercial 1.0.0 (source-available) replaces the MIT licence of the early development copies (`LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`). Nothing was released or tagged under MIT.
+- README in English and Russian, rewritten against the code; `docs/STATUS.md` describes what works and what is verified.
 - CI and release workflows install with `npm ci` (the lockfile is committed).
-- Dependencies updated to close 137 Dependabot alerts: Electron 31 to 45, electron-builder 24 to 26, electron-vite 2 to 3, Vite 5 to 6, Vitest 1 to 4. Node 22.12 or newer is required.
+- Dependencies updated to clear the Dependabot alerts: Electron 31 to 45, electron-builder 24 to 26, electron-vite 2 to 3, Vite 5 to 6, Vitest 1 to 4. Node 22.12 or newer is required.
 - `overrides` in `package.json` move `minimatch` to 11.0.8 or newer (under `app-builder-lib`, `@electron/universal` and `@typescript-eslint/typescript-estree`, with the old 3.x and 5.x copies kept for `@electron/asar`, `glob`, `dir-compare` and `filelist`) and `tar` (inside `app-builder-lib`) to 8.0.2 or newer; the lockfile is the same under npm 10 and npm 11, closing the `minimatch` and most `tar` advisories. `tar` under `node-gyp` stays on 7.x because node-gyp 12 and 13 call the tar 7 API. `esbuild` is now listed in devDependencies (the screenshot script imports it).
 
 ### Fixed
@@ -26,4 +26,4 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [0.1.0] - not released yet
 
-The first version in the repository (14 June 2026), `version` in `package.json`; no tag and no installer yet. SysEx core (framing, Korg 7-bit packing, checksum, parsers, parameter map with confidence tags), librarian and editor UI, `.syx`, `.PCG`, `.EXL` and CSV import and export, All-Data send with ACK handling, live edit with MIDI-learn, SysEx monitor, 62 unit tests.
+The first version in this repository (3 December 2026), `version` in `package.json`; no tag and no installer yet. SysEx core (framing, Korg 7-bit packing, checksum, parsers, parameter map with confidence tags), librarian and editor UI, `.syx`, `.PCG`, `.EXL` and CSV import and export, All-Data send with ACK handling, live edit with MIDI-learn, SysEx monitor, 64 unit tests.
